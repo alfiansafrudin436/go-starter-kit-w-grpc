@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+package auth;
+
+option go_package = "go-starter-kit-w-grpc/gen/authpb;authpb";
+
+// AuthService handles all authentication operations
+service AuthService {
+  rpc Login(LoginRequest) returns (LoginResponse);
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+  rpc ValidateToken(ValidateTokenRequest) returns (ValidateTokenResponse);
+  rpc RefreshToken(RefreshTokenRequest) returns (RefreshTokenResponse);
+  rpc ForgotPassword(ForgotPasswordRequest) returns (ForgotPasswordResponse);
+  rpc ResetPassword(ResetPasswordRequest) returns (ResetPasswordResponse);
+}
+
+// ====== Request Messages ======
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message RegisterRequest {
+  string email = 1;
+  string password = 2;
+  string confirm_password = 3;
+  string full_name = 4;
+}
+
+message ValidateTokenRequest {
+  string token = 1;
+}
+
+message RefreshTokenRequest {
+  string refresh_token = 1;
+}
+
+message ForgotPasswordRequest {
+  string email = 1;
+}
+
+message ResetPasswordRequest {
+  string token = 1;
+  string password = 2;
+  string confirm_password = 3;
+}
+
+// ====== Response Messages ======
+
+message LoginResponse {
+  int64 user_id = 1;
+  string email = 2;
+  string full_name = 3;
+  string access_token = 4;
+  string refresh_token = 5;
+  int32 expires_in = 6; // seconds
+}
+
+message RegisterResponse {
+  int64 user_id = 1;
+  string email = 2;
+  string full_name = 3;
+  string message = 4;
+}
+
+message ValidateTokenResponse {
+  int64 user_id = 1;
+  string email = 2;
+  string full_name = 3;
+  bool is_valid = 4;
+}
+
+message RefreshTokenResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+  int32 expires_in = 3; // seconds
+}
+
+message ForgotPasswordResponse {
+  string message = 1;
+}
+
+message ResetPasswordResponse {
+  string message = 1;
+}

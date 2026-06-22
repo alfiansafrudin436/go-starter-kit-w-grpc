@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+package user;
+
+option go_package = "go-starter-kit-w-grpc/gen/userpb;userpb";
+
+// UserService handles all user operations
+service UserService {
+  rpc GetAll(GetAllRequest) returns (GetAllResponse);
+  rpc GetByID(GetByIDRequest) returns (GetByIDResponse);
+  rpc Update(UpdateRequest) returns (UpdateResponse);
+  rpc Delete(DeleteRequest) returns (DeleteResponse);
+}
+
+// ====== Request Messages ======
+
+message GetAllRequest {
+  int32 page = 1;
+  int32 limit = 2;
+}
+
+message GetByIDRequest {
+  int64 id = 1;
+}
+
+message UpdateRequest {
+  int64 id = 1;
+  string email = 2;
+  string full_name = 3;
+}
+
+message DeleteRequest {
+  int64 id = 1;
+}
+
+// ====== Response Messages ======
+
+message User {
+  int64 id = 1;
+  string email = 2;
+  string full_name = 3;
+  int64 created_at = 4; // unix timestamp
+  int64 updated_at = 5; // unix timestamp
+}
+
+message GetAllResponse {
+  repeated User users = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 limit = 4;
+}
+
+message GetByIDResponse {
+  User user = 1;
+}
+
+message UpdateResponse {
+  User user = 1;
+  string message = 2;
+}
+
+message DeleteResponse {
+  string message = 1;
+}
